@@ -39,22 +39,6 @@ function MySubscriptions() {
     localStorage.setItem('subscriptions', JSON.stringify(subs));
   };
 
-  const toggleAutoPay = (index) => {
-    const subs = [...subscriptions];
-    if (!subs[index].autoPayEnabled) {
-      subs[index].autoPayEnabled = true;
-      if (!subs[index].autoPayMethod) {
-        subs[index].autoPayMethod = 'upi';
-      }
-      alert('AutoPay enabled for this subscription');
-    } else {
-      subs[index].autoPayEnabled = false;
-      alert('AutoPay disabled for this subscription');
-    }
-    setSubscriptions(subs);
-    localStorage.setItem('subscriptions', JSON.stringify(subs));
-  };
-
   const updatePaymentMethod = (index, method) => {
     const subs = [...subscriptions];
     subs[index].paymentMethod = method;
@@ -188,3 +172,4 @@ function MySubscriptions() {
 }
 
 export default MySubscriptions;
+

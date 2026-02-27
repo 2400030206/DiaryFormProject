@@ -9,7 +9,6 @@ function Cart() {
   const [phone, setPhone] = useState('');
   const [address, setAddress] = useState('');
   const [locationType, setLocationType] = useState('manual');
-  const [currentLocation, setCurrentLocation] = useState(null);
   const [orderSummary, setOrderSummary] = useState(null);
   const [selectedSlot, setSelectedSlot] = useState('Morning (6-8 AM)');
   const [showPayment, setShowPayment] = useState(false);
@@ -37,9 +36,6 @@ function Cart() {
     const currentLoc = JSON.parse(localStorage.getItem('currentLocation'));
     
     setLocationType(locType);
-    if (currentLoc) {
-      setCurrentLocation(currentLoc);
-    }
 
     if (profile) {
       setName(profile.name || '');
@@ -72,10 +68,6 @@ function Cart() {
 
   const getCartTotal = () => {
     return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-  };
-
-  const getCartSummary = () => {
-    return cart.map((item) => `${item.name} (x${item.qty})`).join(', ');
   };
 
   const validateCheckout = (e) => {

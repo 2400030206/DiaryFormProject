@@ -10,6 +10,20 @@ function AdminDashboard() {
   const [stockStatus, setStockStatus] = useState({});
   const [activeTab, setActiveTab] = useState('orders');
 
+  const loadData = () => {
+    // Load all orders from localStorage (in production, fetch from backend)
+    const orderHistory = JSON.parse(localStorage.getItem('orderHistory')) || [];
+    const allSubscriptions = JSON.parse(localStorage.getItem('subscriptions')) || [];
+    const savedStock = JSON.parse(localStorage.getItem('stockStatus'));
+    const stockData = savedStock || getDefaultStock();
+    if (!savedStock) {
+      localStorage.setItem('stockStatus', JSON.stringify(stockData));
+    }
+    setOrders(orderHistory);
+    setSubscriptions(allSubscriptions);
+    setStockStatus(stockData);
+  };
+
   useEffect(() => {
     // Check if already authenticated
     const auth = sessionStorage.getItem('adminAuth');
@@ -17,6 +31,7 @@ function AdminDashboard() {
       setIsAuthenticated(true);
       loadData();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleLogin = (e) => {
@@ -40,20 +55,6 @@ function AdminDashboard() {
     'Ghee': true,
     'Milk Cream': true
   });
-
-  const loadData = () => {
-    // Load all orders from localStorage (in production, fetch from backend)
-    const orderHistory = JSON.parse(localStorage.getItem('orderHistory')) || [];
-    const allSubscriptions = JSON.parse(localStorage.getItem('subscriptions')) || [];
-    const savedStock = JSON.parse(localStorage.getItem('stockStatus'));
-    const stockData = savedStock || getDefaultStock();
-    if (!savedStock) {
-      localStorage.setItem('stockStatus', JSON.stringify(stockData));
-    }
-    setOrders(orderHistory);
-    setSubscriptions(allSubscriptions);
-    setStockStatus(stockData);
-  };
 
   const updateOrderStatus = (index, newStatus) => {
     const updatedOrders = [...orders];
